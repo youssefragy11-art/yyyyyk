@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine? ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff5f7;
+            font-family: 'Fredoka', sans-serif;
+            overflow: hidden;
+        }
+
+        #container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        #main-photo {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        #photo-gallery {
+            display: none;
+            margin-top: 20px;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        #photo-gallery img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background: #f6416c;
+            color: white;
+        }
+
+        #noBtn {
+            background: #ddd;
+            position: fixed;
+            transition: all 0.1s ease;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+
+    <!-- First single photo -->
+    <img id="main-photo" src="f723e5295d8fcc5d289c97e3b87679e8.jpg" alt="First Photo">
+
+    <h1 id="text">Will you be my Valentine?</h1>
+
+    <div class="btn-group">
+        <button id="yesBtn">YES! ❤️</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <!-- 5 Photos Side by Side (hidden at start) -->
+    <div id="photo-gallery">
+        <img src="1305ee5f6a4803784ec7c99e90382dd7.jpg" alt="">
+        <img src="da77d9abc83c947fbe9b7340864ec0e3.jpg" alt="">
+        <img src="1939f6b39fb36795b3f26a97c14744c6.jpg" alt="">
+        <img src="baba221420525613802f3a75dd974fc0.jpg" alt="">
+        <img src="fb0246eb77908f38f38699e4456333ad.jpg" alt="">
+    </div>
+
+</div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const mainPhoto = document.getElementById('main-photo');
+    const gallery = document.getElementById('photo-gallery');
+    const heading = document.getElementById('text');
+
+    // NO button dodge
+    const moveNoButton = () => {
+        const padding = 50;
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    };
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    // YES button logic
+    yesBtn.addEventListener('click', () => {
+
+        heading.innerHTML = "YAY! BEST DAY EVER! ❤️";
+        noBtn.style.display = 'none';
+        yesBtn.style.display = 'none';
+
+        // Hide first single photo
+        mainPhoto.style.display = 'none';
+
+        // Show 5 photos side by side
+        gallery.style.display = 'flex';
+
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    });
+</script>
+
+</body>
+</html>
